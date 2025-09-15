@@ -1,0 +1,30 @@
+### Register a NEW user (this should succeed)
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "jane.doe",
+  "email": "jane.doe@example.com",
+  "password": "SecurePassword123!"
+}
+
+###
+
+### Register a user with a DUPLICATE username/email (this should fail)
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "joey",
+  "email": "joey@example.com",
+  "password": "AnotherSecurePassword!"
+}
+### Register a user with a NEW username/email (this should succeed)
+POST http://localhost:8080/api/users/register
+Content-Type: application/json
+
+{
+  "username": "john",
+  "email": "john@example.com",
+  "password": "AnotherSecurePassword!"
+}
